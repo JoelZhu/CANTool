@@ -5,11 +5,10 @@ from typing import Callable, List
 from PyQt5.QtCore import QThread, Qt
 from can import Message
 
+from core.Util import print_warn, print_debug
+from core.entity.SignalValue import SignalValue
 from core.parser.BLFParser import BLFParser
 from core.parser.MessageParser import MessageParser
-from core.Util import print_warn, print_debug
-from core.base.BaseParser import BaseParser
-from core.entity.SignalValue import SignalValue
 
 BEIJING_TIMEZONE = timezone(timedelta(hours=8))
 
@@ -109,7 +108,8 @@ class AnalyseHelper:
 
     def on_parsing(self, can_message: Message):
         can_id = can_message.arbitration_id
-        can_channel = str(can_message.channel)
+        # 由于 py 的 can 库中，会以 0 作为基准，他们通常会在 blf 的基础上减一，所以这里的显示加上一即可
+        can_channel = str(can_message.channel + 1)
         for direction, signal in self.watching_map.get(can_id, []):
             if not signal:
                 return
