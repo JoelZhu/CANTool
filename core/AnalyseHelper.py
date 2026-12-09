@@ -15,6 +15,7 @@ BEIJING_TIMEZONE = timezone(timedelta(hours=8))
 
 @dataclass
 class AnalyseResult:
+    rel_timestamp: str
     timestamp: str
     channel: str
     direction: str
@@ -106,7 +107,7 @@ class AnalyseHelper:
     def on_started(self):
         self.started()
 
-    def on_parsing(self, can_message: Message):
+    def on_parsing(self, can_message: Message, start_timestamp: float):
         can_id = can_message.arbitration_id
         # 由于 py 的 can 库中，会以 0 作为基准，他们通常会在 blf 的基础上减一，所以这里的显示加上一即可
         can_channel = str(can_message.channel + 1)
@@ -115,6 +116,7 @@ class AnalyseHelper:
                 return
 
             try:
+                timestamp = can_message.timestamp
                 data_bytes = list(can_message.data)
                 start_bit = signal.start_bit
                 bit_length = signal.bit_length
@@ -126,7 +128,7 @@ class AnalyseHelper:
                 print_warn(f"Warning: {e}")
                 continue
 
-            self.__on_parsed__(can_message.timestamp, direction, can_channel, signal.signal_name, result)
+            self.__on_parsed__(start_timestamp, timestamp, direction, can_channel, signal.signal_name, result)
 
     def on_finished(self):
         print_debug(f"Analyse finished.")
@@ -135,7 +137,8 @@ class AnalyseHelper:
     def on_error(self, error: str):
         self.error(error)
 
-    def __on_parsed__(self, timestamp: float, direction: str, channel: str, signal_name: str, values: SignalValue):
+    def __on_parsed__(self, start_timestamp: float, timestamp: float, direction: str, channel: str, signal_name: str,
+                      values: SignalValue):
         key = (direction, signal_name, channel)
         if key in self.last_values:
             old_raw, old_physical = self.last_values[key]
@@ -155,11 +158,11 @@ class AnalyseHelper:
         # 更新记录
         self.last_values[key] = (values.raw_value, values.physical_value)
 
-        self.analyse_results.append(
-            AnalyseResult(self.__timestamp_to_beijing_str__(timestamp), channel, direction, signal_name,
-                          raw_display, physical_display))
+        relative_timestamp = f"{timestamp - start_timestamp:.6f}"
+        self.analyse_results.append(AnalyseResult(relative_timestamp, self.__timestamp_to_beijing_(timestamp),
+                                                  channel, direction, signal_name, raw_display, physical_display))
 
-    def __timestamp_to_beijing_str__(self, timestamp: float, fmt: str = "%Y-%m-%d %H:%M:%S.%f") -> str:
+    def __timestamp_to_beijing_(self, timestamp: float, fmt: str = "%Y-%m-%d %H:%M:%S.%f") -> str:
         # 将时间戳转为 UTC 时间的 datetime 对象
         dt_utc = datetime.fromtimestamp(timestamp, tz=timezone.utc)
         # 转换为北京时区

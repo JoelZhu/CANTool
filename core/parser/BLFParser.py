@@ -12,7 +12,7 @@ class BLFParser(QObject):
     error = pyqtSignal(str)
 
     before_parsing = pyqtSignal()
-    on_parsing = pyqtSignal(Message)
+    on_parsing = pyqtSignal(Message, float)
 
     def __init__(self, blf_path: str, need_progress: bool = True):
         super().__init__()
@@ -40,9 +40,10 @@ class BLFParser(QObject):
             parsed_message_count = 0
             print_debug("To read each message.")
             actual_reader = BLFReader(self.blf_path)
+            start_timestamp = actual_reader.start_timestamp
             for each_message in actual_reader:  # noqa
                 # 回调每一个消息
-                self.on_parsing.emit(each_message)  # noqa
+                self.on_parsing.emit(each_message, start_timestamp)  # noqa
 
                 # 如果需要进度，则计算上报
                 if self.need_progress:

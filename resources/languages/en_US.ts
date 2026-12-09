@@ -17,7 +17,7 @@
 <context>
     <name>AnalyserWidget</name>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="116"/>
+        <location filename="../../ui/page/Analyser.py" line="123"/>
         <source>
                             Add signals above to be watched in BLF.&lt;br/&gt;
                             The “Direction” on the right is only for display in the analysis results.
@@ -25,121 +25,126 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="120"/>
-        <source>Add To Watching</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../ui/page/Analyser.py" line="121"/>
+        <location filename="../../ui/page/Analyser.py" line="128"/>
         <source>【Watching Signals】</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="122"/>
+        <location filename="../../ui/page/Analyser.py" line="129"/>
         <source>Select a BLF file to analyse. The signals in watching list will be displayed below.
                         </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="124"/>
+        <location filename="../../ui/page/Analyser.py" line="131"/>
         <source>Select a BLF file...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="125"/>
+        <location filename="../../ui/page/Analyser.py" line="132"/>
         <source>Browse</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="126"/>
+        <location filename="../../ui/page/Analyser.py" line="133"/>
         <source>Analyse</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="127"/>
+        <location filename="../../ui/page/Analyser.py" line="134"/>
         <source>【Analysis Result】</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="128"/>
+        <location filename="../../ui/page/Analyser.py" line="136"/>
         <source>Filter Channels:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/page/Analyser.py" line="127"/>
+        <source>Watching</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/page/Analyser.py" line="135"/>
+        <source>Timestamp-Relative</source>
         <translation></translation>
     </message>
 </context>
 <context>
     <name>AnalyserWindow</name>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="163"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="172"/>
         <source>File analysing...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="193"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="210"/>
         <source>Succeed！</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="295"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="312"/>
         <source>Analysing...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="388"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="410"/>
         <source>Channel</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="201"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
         <source>Format</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="207"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
         <source>Direction</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="207"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
         <source>SignalName</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="201"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
         <source>StartBit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="201"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
         <source>BitLength</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="201"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
         <source>Factor</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="201"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
         <source>Offset</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="201"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
         <source>Remove</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="207"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
         <source>Timestamp</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="207"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
         <source>RawValue</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="207"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
         <source>PhysicalValue</source>
         <translation></translation>
     </message>

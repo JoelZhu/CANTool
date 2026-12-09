@@ -55,6 +55,11 @@ RESULT_COLUMN_RATIOS = {
 
 KEY_FOR_REMOVE_BUTTON = "SignalName"
 
+# 绝对时间戳
+TIMESTAMP_MODE_ABS = 0
+# 相对时间戳
+TIMESTAMP_MODE_REL = 1
+
 
 class AnalyserWindow(SubWindow):
     def __init__(self, main_ui: Ui_MainWindow):
@@ -67,6 +72,9 @@ class AnalyserWindow(SubWindow):
 
         self._watching_map = {}  # can_id -> list[str, SignalData]
         self._analyse_result: List[AnalyseResult] = list()
+        self._showing_list: List[AnalyseResult] = list()
+
+        self._timestamp_mode = TIMESTAMP_MODE_ABS
 
         # 设置 ui 类
         self.ui = Ui_AnalyserWidget()
@@ -77,6 +85,7 @@ class AnalyserWindow(SubWindow):
         self.ui.browseButton.clicked.connect(self.on_browse_clicked)
         self.ui.analyseButton.clicked.connect(self.on_analyse)
         self.ui.analyseButton.setEnabled(False)
+        self.ui.toggleTimestampRelative.toggled.connect(self.on_timestamp_mode_switched)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -169,6 +178,11 @@ class AnalyserWindow(SubWindow):
         # 3. 启用分析
         self.helper.start_analysing(blf_path, self._watching_map)
 
+    def on_timestamp_mode_switched(self, is_checked: bool):
+        self._timestamp_mode = TIMESTAMP_MODE_REL if is_checked else TIMESTAMP_MODE_ABS
+        # 切换时间戳的显示，不用刷新缓存的显示列表。因为用的就是当前正在显示的列表
+        self.__refresh_result_table__(self._showing_list, False)
+
     def on_channel_filter_changed(self, state):
         self.__apply_channel_filter__()
 
@@ -183,6 +197,9 @@ class AnalyserWindow(SubWindow):
         self.ui.tableResult.setRowCount(0)
 
     def on_finished(self, results: List[AnalyseResult]):
+        # 默认使用绝对时间
+        self.ui.toggleTimestampRelative.setChecked(False)
+
         self._analyse_result.clear()
         self._analyse_result.extend(results)
         self.__update_channel_filter_options__(results)
@@ -312,14 +329,19 @@ class AnalyserWindow(SubWindow):
                 watching_list.append(self.__from_table_row__(row_data))
         return watching_list
 
-    def __refresh_result_table__(self, showing_list: List[AnalyseResult]):
+    def __refresh_result_table__(self, showing_list: List[AnalyseResult], update_showing_list: bool = True):
+        if update_showing_list:
+            self._showing_list = showing_list
+
         # 禁用表格更新，一次性创建需要的条目
         self.ui.tableResult.setUpdatesEnabled(False)
         self.ui.tableResult.setRowCount(len(showing_list))
 
+        is_absolute_timestamp = self._timestamp_mode == TIMESTAMP_MODE_ABS
         for row, analyse_result in enumerate(showing_list):
             # Timestamp
-            time_item = QTableWidgetItem(analyse_result.timestamp)
+            timestamp = analyse_result.timestamp if is_absolute_timestamp else analyse_result.rel_timestamp
+            time_item = QTableWidgetItem(timestamp)
             time_item.setTextAlignment(Qt.AlignCenter)
             self.ui.tableResult.setItem(row, INDEX_RESULT_TIMESTAMP, time_item)
             # Channel

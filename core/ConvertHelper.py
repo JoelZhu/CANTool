@@ -140,7 +140,7 @@ class ASCWriterWorker(QObject):
         print_debug(f"To generate asc path: {asc_file}.")
 
     @pyqtSlot(Message)
-    def write_message(self, message: Message):
+    def write_message(self, message: Message, start_timestamp: float):
         if self.asc_writer:
             self.asc_writer.on_message_received(message)
         else:
