@@ -13,3 +13,4 @@ class SignalData:
     bit_length: int  # 位长度
     factor: float  # 系数
     offset: float  # 偏移量
+    cycle_time: float = 0.0  # 报文周期（毫秒），0 表示 DBC 中未定义

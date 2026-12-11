@@ -14,7 +14,8 @@ SOURCES = ../../core/Util.py \
           ../../ui/window/MainWindow.py \
           ../../ui/window/MatrixWindow.py \
           ../../ui/window/SettingsWindow.py \
-          ../../ui/window/SubWindow.py
+          ../../ui/window/SubWindow.py \
+          ../../ui/widget/WaveformChartWidget.py
 
 FORMS = ../../ui/page/Analyser.ui \
         ../../ui/page/Codec.ui \

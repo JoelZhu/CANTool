@@ -17,7 +17,7 @@
 <context>
     <name>AnalyserWidget</name>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="123"/>
+        <location filename="../../ui/page/Analyser.py" line="131"/>
         <source>
                             Add signals above to be watched in BLF.&lt;br/&gt;
                             The “Direction” on the right is only for display in the analysis results.
@@ -25,127 +25,132 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="128"/>
+        <location filename="../../ui/page/Analyser.py" line="136"/>
         <source>【Watching Signals】</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="129"/>
+        <location filename="../../ui/page/Analyser.py" line="137"/>
         <source>Select a BLF file to analyse. The signals in watching list will be displayed below.
                         </source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="131"/>
+        <location filename="../../ui/page/Analyser.py" line="139"/>
         <source>Select a BLF file...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="132"/>
+        <location filename="../../ui/page/Analyser.py" line="140"/>
         <source>Browse</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="133"/>
-        <source>Analyse</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../ui/page/Analyser.py" line="134"/>
+        <location filename="../../ui/page/Analyser.py" line="143"/>
         <source>【Analysis Result】</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="136"/>
+        <location filename="../../ui/page/Analyser.py" line="145"/>
         <source>Filter Channels:</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/page/Analyser.py" line="127"/>
-        <source>Watching</source>
+        <location filename="../../ui/page/Analyser.py" line="144"/>
+        <source>Timestamp-Relative</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../../ui/page/Analyser.py" line="135"/>
-        <source>Timestamp-Relative</source>
+        <source>Add to Watches</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/page/Analyser.py" line="141"/>
+        <source>Analyse Value</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/page/Analyser.py" line="142"/>
+        <source>Analyse Frame</source>
         <translation></translation>
     </message>
 </context>
 <context>
     <name>AnalyserWindow</name>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="172"/>
-        <source>File analysing...</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="210"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="227"/>
         <source>Succeed！</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="312"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="359"/>
         <source>Analysing...</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="410"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="481"/>
         <source>Channel</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="235"/>
         <source>Format</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="241"/>
         <source>Direction</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="241"/>
         <source>SignalName</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="235"/>
         <source>StartBit</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="235"/>
         <source>BitLength</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="235"/>
         <source>Factor</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="235"/>
         <source>Offset</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="218"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="235"/>
         <source>Remove</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="241"/>
         <source>Timestamp</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="241"/>
         <source>RawValue</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../ui/window/AnalyserWindow.py" line="224"/>
+        <location filename="../../ui/window/AnalyserWindow.py" line="241"/>
         <source>PhysicalValue</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/window/AnalyserWindow.py" line="342"/>
+        <source>File analysing...</source>
         <translation></translation>
     </message>
 </context>
@@ -445,6 +450,49 @@
     <message>
         <location filename="../../ui/window/SettingsWindow.py" line="115"/>
         <source>Alias</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>ThemedNavigationToolbar</name>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="61"/>
+        <source>Reset original view</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="62"/>
+        <source>Back to previous view</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="63"/>
+        <source>Forward to next view</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="64"/>
+        <source>Pan axes with left mouse, zoom with right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="65"/>
+        <source>Zoom to rectangle</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="66"/>
+        <source>Configure subplots</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="67"/>
+        <source>Save the figure</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../../ui/widget/WaveformChartWidget.py" line="68"/>
+        <source>Edit axis, curve and image parameters</source>
         <translation></translation>
     </message>
 </context>

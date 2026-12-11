@@ -14,6 +14,9 @@ SIGNAL_PATTERN = re.compile(r'(\d+)\|(\d+)@([01])([+-])\s*\(\s*([-+]?(?:\d+\.?\d
 
 SIGNAL_BO_PATTERN = re.compile(r'^BO_\s+(\d+)\s+([^:]+):\s*\d+\s+(\S+)')
 
+# 报文周期属性：BA_ "GenMsgCycleTime" BO_ <can_id> <cycle_time_ms>;
+CYCLE_TIME_PATTERN = re.compile(r'^BA_\s+"GenMsgCycleTime"\s+BO_\s+(\d+)\s+([-+]?(?:\d+\.?\d*|\.\d+))\s*;')
+
 BYTE_ORDER_MOTOROLA = 0
 
 # DBC 持久化路径
@@ -85,6 +88,8 @@ class DBCParser:
         """
         signals: List[DBCInformation] = []
         current_can_id: Optional[int] = None
+        # 报文周期属性出现在报文定义之后，先收集，最后统一回填
+        cycle_times: Dict[int, float] = dict()
         print_debug(f"To load DBC file: {file_path}.")
 
         if not os.path.exists(file_path):
@@ -103,11 +108,21 @@ class DBCParser:
                     current_can_id, _ = bo_info
                     continue  # BO_ 行本身不包含信号，直接处理下一行
 
+                # 尝试解析报文周期属性
+                cycle_info = cls.__parse_cycle_time_line__(line)
+                if cycle_info is not None:
+                    cycle_times[cycle_info[0]] = cycle_info[1]
+                    continue
+
                 # 尝试解析信号
                 signal = cls.__parse_signal__(line, current_can_id)
                 if signal is not None:
                     alias = file_alias if file_alias else ""
                     signals.append(DBCInformation(alias, signal))
+
+        # 回填报文周期（同一报文下的所有信号共用）
+        for information in signals:
+            information.data.cycle_time = cycle_times.get(information.data.can_id, 0.0)
 
         load_result = False
         if signals.__len__() > 0:
@@ -241,6 +256,23 @@ class DBCParser:
             transmitter = match.group(3)
             return can_id, transmitter
         return None
+
+    @classmethod
+    def query_cycle_time(cls, can_id: int) -> float:
+        """查询已加载 DBC 中某报文的周期（毫秒），未定义时返回 0。"""
+        for signal_list in cls.loaded_dbc.values():
+            for information in signal_list:
+                if information.data.can_id == can_id and information.data.cycle_time > 0:
+                    return information.data.cycle_time
+        return 0.0
+
+    @classmethod
+    def __parse_cycle_time_line__(cls, line: str) -> Optional[Tuple[int, float]]:
+        # 解析报文周期属性行，返回 (CAN ID, 周期毫秒)，非该属性行返回 None
+        match = CYCLE_TIME_PATTERN.match(line)
+        if match is None:
+            return None
+        return int(match.group(1), 0), float(match.group(2))
 
     @classmethod
     def __parse_can_id__(cls, line: str) -> Optional[int]:

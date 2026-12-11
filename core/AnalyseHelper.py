@@ -14,14 +14,30 @@ BEIJING_TIMEZONE = timezone(timedelta(hours=8))
 
 
 @dataclass
-class AnalyseResult:
+class AbstractResult:
     rel_timestamp: str
     timestamp: str
     channel: str
     direction: str
     signal_name: str
+
+
+@dataclass
+class ValueResult(AbstractResult):
     raw_display: str
     physical_display: str
+
+
+@dataclass
+class FrameResult(AbstractResult):
+    raw_value: int
+    physical_value: float
+    cycle_time: float = 0.0  # 报文周期（毫秒），0 表示未知
+
+
+StartCallback = Callable[[], None]
+FinishCallback = Callable[[List[AbstractResult], bool], None]
+ErrorCallback = Callable[[str], None]
 
 
 class AnalyseHelper:
@@ -31,12 +47,14 @@ class AnalyseHelper:
         self.thread: QThread = None
         self.blf_parser = None
 
-        self.started: Callable[[], None] = None
-        self.finished: Callable[[List[AnalyseResult]], None] = None
-        self.error: Callable[[str], None] = None
+        self.started: StartCallback = None
+        self.finished: FinishCallback = None
+        self.error: ErrorCallback = None
 
-        self.analyse_results: List[AnalyseResult] = list()
+        self.analyse_results: List[AbstractResult] = list()
         self.last_values = {}  # 用于记录每个信号的上一个值
+
+        self.each_frame = False
 
     def on_close_event(self):
         if self.thread and self.thread.isRunning():
@@ -45,8 +63,8 @@ class AnalyseHelper:
                 self.thread.terminate()
                 self.thread.wait()
 
-    def register_callbacks(self, started: Callable[[], None] = None,
-                           finished: Callable[[List[AnalyseResult]], None] = None, error: Callable[[str], None] = None):
+    def register_callbacks(self, started: StartCallback = None, finished: FinishCallback = None,
+                           error: ErrorCallback = None):
         self.started = started
         self.finished = finished
         self.error = error
@@ -73,7 +91,9 @@ class AnalyseHelper:
             self.blf_parser.deleteLater()
             self.blf_parser = None
 
-    def start_analysing(self, blf_path: str, watching_map: {}):
+    def start_analysing(self, blf_path: str, watching_map: {}, each_frame: bool = False):
+        self.each_frame = each_frame
+
         self.watching_map = watching_map
         self.analyse_results.clear()
         self.last_values.clear()
@@ -128,17 +148,29 @@ class AnalyseHelper:
                 print_warn(f"Warning: {e}")
                 continue
 
-            self.__on_parsed__(start_timestamp, timestamp, direction, can_channel, signal.signal_name, result)
+            if self.each_frame:
+                self.__parsing_frame__(start_timestamp, timestamp, direction, can_channel, signal.signal_name, result,
+                                       signal.cycle_time)
+            else:
+                self.__parsing_value__(start_timestamp, timestamp, direction, can_channel, signal.signal_name, result)
 
     def on_finished(self):
         print_debug(f"Analyse finished.")
-        self.finished(self.analyse_results)
+        self.finished(self.analyse_results, self.each_frame)
 
     def on_error(self, error: str):
         self.error(error)
 
-    def __on_parsed__(self, start_timestamp: float, timestamp: float, direction: str, channel: str, signal_name: str,
-                      values: SignalValue):
+    def __parsing_frame__(self, start_timestamp: float, timestamp: float, direction: str, channel: str,
+                          signal_name: str, values: SignalValue, cycle_time: float = 0.0):
+        # 每一帧都需要，不用管值是否一样
+        relative_timestamp = f"{timestamp - start_timestamp:.6f}"
+        self.analyse_results.append(FrameResult(relative_timestamp, self.__timestamp_to_beijing_(timestamp), channel,
+                                                direction, signal_name, values.raw_value, values.physical_value,
+                                                cycle_time))
+
+    def __parsing_value__(self, start_timestamp: float, timestamp: float, direction: str, channel: str,
+                          signal_name: str, values: SignalValue):
         key = (direction, signal_name, channel)
         if key in self.last_values:
             old_raw, old_physical = self.last_values[key]
@@ -159,8 +191,8 @@ class AnalyseHelper:
         self.last_values[key] = (values.raw_value, values.physical_value)
 
         relative_timestamp = f"{timestamp - start_timestamp:.6f}"
-        self.analyse_results.append(AnalyseResult(relative_timestamp, self.__timestamp_to_beijing_(timestamp),
-                                                  channel, direction, signal_name, raw_display, physical_display))
+        self.analyse_results.append(ValueResult(relative_timestamp, self.__timestamp_to_beijing_(timestamp), channel,
+                                                direction, signal_name, raw_display, physical_display))
 
     def __timestamp_to_beijing_(self, timestamp: float, fmt: str = "%Y-%m-%d %H:%M:%S.%f") -> str:
         # 将时间戳转为 UTC 时间的 datetime 对象
